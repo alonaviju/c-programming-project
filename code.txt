@@ -1,0 +1,108 @@
+#include <stdio.h>
+
+#define MAX 50
+#define RATE 6.0
+
+int main()
+{
+    char name[MAX][50];
+    int previous[MAX], current[MAX], units[MAX];
+    float bill[MAX];
+
+    int count = 0;
+    int choice, i;
+
+    do
+    {
+        printf("\n===== ELECTRICITY BILL SYSTEM =====\n");
+        printf("1. Add Consumer\n");
+        printf("2. Calculate Bills\n");
+        printf("3. View All Consumers\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count >= MAX)
+                {
+                    printf("Consumer list is full!\n");
+                    break;
+                }
+
+                printf("Enter consumer name: ");
+                scanf(" %49[^\n]", name[count]);
+
+                printf("Enter previous meter reading: ");
+                scanf("%d", &previous[count]);
+
+                printf("Enter current meter reading: ");
+                scanf("%d", &current[count]);
+
+                if (previous[count] < 0 ||
+                    current[count] < previous[count])
+                {
+                    printf("Invalid meter reading!\n");
+                    break;
+                }
+
+                units[count] = current[count] - previous[count];
+                bill[count] = units[count] * RATE;
+
+                count++;
+
+                printf("Consumer added successfully!\n");
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No consumers found!\n");
+                    break;
+                }
+
+                printf("\n===== BILL DETAILS =====\n");
+
+                for (i = 0; i < count; i++)
+                {
+                    bill[i] = units[i] * RATE;
+
+                    printf("\nS.No: %d\n", i + 1);
+                    printf("Name: %s\n", name[i]);
+                    printf("Units Used: %d\n", units[i]);
+                    printf("Bill Amount: Rs. %.2f\n", bill[i]);
+                }
+                break;
+
+            case 3:
+                if (count == 0)
+                {
+                    printf("No consumers found!\n");
+                    break;
+                }
+
+                printf("\n===== CONSUMER DETAILS =====\n");
+                printf("S.No Name Previous Current Units Bill\n");
+
+                for (i = 0; i < count; i++)
+                {
+                    printf("%d %s %d %d %d Rs. %.2f\n",
+                           i + 1, name[i], previous[i],
+                           current[i], units[i], bill[i]);
+                }
+                break;
+
+            case 4:
+                printf("Exiting Electricity Bill System...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
